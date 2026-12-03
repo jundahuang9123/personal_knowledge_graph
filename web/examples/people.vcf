@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:a1fb98b2-0ae1-4ad3-b3f2-27d62f206670
+FN:Robin Marin
+EMAIL:robin@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:1ee59d16-4443-4f20-9b06-ad0bedf43e57
+FN:Sam Rivers
+EMAIL:sam@example.org
+END:VCARD

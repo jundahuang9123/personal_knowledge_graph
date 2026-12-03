@@ -1,0 +1,17 @@
+node_modules/
+.demo-state/
+*.sqlite*
+.DS_Store
+imports/*
+!imports/.gitkeep
+.env
+android/build/
+dist/*
+!dist/Personal-Graph.apk
+!dist/Personal-Graph.apk.sha256
+android/.local-signing/
+*.jks
+*.keystore
+*.p12
+__pycache__/
+.gradle/

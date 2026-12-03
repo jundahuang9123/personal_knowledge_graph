@@ -1,0 +1,17 @@
+services:
+  graph:
+    build: .
+    image: personal-graph:local
+    ports:
+      - "127.0.0.1:4317:4317"
+    volumes:
+      - graph-data:/data
+      - type: bind
+        source: ${GRAPH_SOURCES:-./imports}
+        target: /sources
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+volumes:
+  graph-data:

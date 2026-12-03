@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Personal Graph//Fictional example//EN
+BEGIN:VEVENT
+UID:atlas-mapping@example.org
+DTSTAMP:20261001T100000Z
+DTSTART:20261008T090000Z
+SUMMARY:Atlas metadata review
+LOCATION:North Studio
+ATTENDEE;CN="Robin Marin":mailto:robin@example.org
+ATTENDEE;CN="Sam Rivers":mailto:sam@example.org
+END:VEVENT
+BEGIN:VEVENT
+UID:atlas-validation@example.org
+DTSTAMP:20261001T100000Z
+DTSTART:20261015T090000Z
+SUMMARY:Atlas validation workshop
+LOCATION:North Studio
+ATTENDEE;CN="Robin Marin":mailto:robin@example.org
+ATTENDEE;CN="Sam Rivers":mailto:sam@example.org
+END:VEVENT
+END:VCALENDAR

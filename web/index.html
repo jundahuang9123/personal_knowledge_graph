@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="graph-mode" content="browser"><meta name="theme-color" content="#153d37">
+<title>Personal Graph</title>
+<link rel="icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><link rel="stylesheet" href="./style.css">
+</head><body>
+<div class="top"><header><a class="brand" href="#explore"><span class="mark" aria-hidden="true">∴</span>Personal Graph</a>
+<span class="device" id="device">On this device</span></header></div>
+<nav aria-label="Workspace"><a data-page="explore" href="#explore">Explore</a><a data-page="sources" href="#sources">Sources</a><a data-page="pod" href="#pod">Solid pod</a></nav>
+<main>
+<p id="status" role="status" hidden></p>
+<section id="explore" class="page">
+  <div class="page-head"><div><h1>Your graph</h1><p id="metrics">Loading local graph…</p></div><button class="primary import">Import files</button></div>
+  <div id="empty" class="empty" hidden><h2>Start with a person and an invitation</h2><p>Import contacts, calendar invitations or email headers. Select a person to see the records that connect them.</p><button id="sample">Try the sample graph</button></div>
+  <div class="workspace" id="workspace" hidden>
+    <aside><div class="finder"><label for="search">Find an entity</label><input id="search" type="search" placeholder="Name, place or title" autocomplete="off">
+    <label class="sr" for="filter">Entity type</label><select id="filter"><option value="">All entity types</option><option value="person">People</option><option value="event">Events</option><option value="place">Places</option><option value="message">Messages</option><option value="mailbox">Email addresses</option></select></div>
+    <div id="entities" class="entities" aria-label="Matching entities"></div></aside>
+    <article id="detail" class="detail" aria-live="polite"></article>
+  </div>
+</section>
+<section id="sources" class="page" hidden>
+  <div class="page-head"><div><h1>Sources</h1><p id="storage-note"></p></div><div class="actions"><button id="contacts" hidden>Pick contacts</button><button class="primary import">Import files</button></div></div>
+  <div id="watch"></div><div id="source-list"></div>
+  <p class="footnote">Supported files include vCard (.vcf), iCalendar (.ics) and email (.eml). Email imports keep selected headers. Remove a source to withdraw the relationships it supports.</p>
+</section>
+<section id="pod" class="page" hidden>
+  <div class="page-head"><div><h1>Solid pod</h1><p>Choose the fields to include in a portable RDF snapshot.</p></div></div>
+  <div class="pod-grid"><div class="panel"><h2>Graph snapshot</h2>
+    <label class="check"><input type="checkbox" id="labels"> Include names, titles, location text and dates</label>
+    <label class="check"><input type="checkbox" id="emails"> Include mailbox address fields</label>
+    <p class="footnote">The default includes entity types, links, inference rules and opaque evidence identifiers. File names and message bodies stay on the device.</p>
+    <div class="actions"><button id="preview">Preview Turtle</button><button id="download">Download .ttl</button></div>
+    <details class="client"><summary>Link entities across devices</summary>
+    <p class="footnote">Save a private linking key from one device and import it on another. Matching addresses and records with the same stable ID then join across their pod documents. Importing a key changes this device’s exported entity IDs on the next publish.</p>
+    <div class="actions"><button id="key-save">Save linking key</button><button id="key-pick">Import linking key</button></div>
+    <input id="key-file" type="file" accept=".json,application/json" hidden></details>
+  </div><div class="panel"><h2>Pod destination</h2>
+    <label for="issuer">Solid identity provider</label><input id="issuer" type="url" placeholder="https://login.example.org/">
+    <details class="client"><summary>Registered client ID (optional)</summary><label class="sr" for="client">Registered client ID</label><input id="client" placeholder="Client ID from your provider"></details>
+    <div class="actions"><button id="login">Sign in</button><button id="logout" hidden>Sign out</button><span id="session" class="small"></span></div>
+    <label for="container">Existing pod container</label><input id="container" type="url" placeholder="https://pod.example.org/alex/private/">
+    <p class="footnote">The snapshot inherits the container’s access rules. Choose an owner-only container for personal data. Each device profile writes its own resource.</p>
+    <button class="primary" id="publish" disabled>Publish reviewed snapshot</button>
+  </div></div>
+  <div id="review" class="panel preview" hidden><h2>Snapshot preview</h2><p id="review-info" class="small"></p><pre id="turtle" tabindex="0"></pre></div>
+</section>
+</main><input type="file" id="files" accept=".vcf,.ics,.eml,text/vcard,text/calendar,message/rfc822" multiple hidden>
+<script src="./vendor/n3.js"></script><script src="./vendor/solid-auth.js"></script><script type="module" src="./app.js"></script>
+</body></html>

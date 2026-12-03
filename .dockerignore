@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!package.json
+!desktop.mjs
+!desktop/
+!desktop/**
+!web/
+!web/**
